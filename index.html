@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Economiza360</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #FFFFFF; color: #000000; display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar { width: 280px; min-height: 100vh; background: #003146; color: #FFFFFF; position: fixed; top: 0; left: 0; overflow-y: auto; z-index: 100; transition: transform 0.3s; }
+.sidebar-header { padding: 30px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+.sidebar-header h1 { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.sidebar-header p { font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.5px; }
+.sidebar nav { padding: 15px 0; }
+.sidebar nav a { display: block; padding: 10px 25px; color: #FFFFFF; text-decoration: none; font-size: 13.5px; border-left: 3px solid transparent; transition: all 0.2s; }
+.sidebar nav a:hover, .sidebar nav a.active { background: rgba(255,255,255,0.1); border-left-color: #FFFFFF; }
+.sidebar nav a.sub { padding-left: 45px; font-size: 12.5px; opacity: 0.85; }
+.sidebar nav .divider { height: 1px; background: rgba(255,255,255,0.1); margin: 8px 20px; }
+
+/* MAIN */
+.main { margin-left: 280px; flex: 1; padding: 40px 50px 60px; max-width: 1100px; }
+.section { margin-bottom: 60px; padding-top: 20px; }
+.section h2 { font-size: 28px; color: #003146; border-bottom: 3px solid #003146; padding-bottom: 10px; margin-bottom: 20px; }
+.section h3 { font-size: 20px; color: #003146; margin: 25px 0 12px; }
+.section h4 { font-size: 16px; color: #003146; margin: 18px 0 8px; }
+.section p, .section li { font-size: 15px; line-height: 1.75; color: #000000; }
+.section ul { padding-left: 22px; margin-bottom: 15px; }
+.section ul li { margin-bottom: 6px; }
+
+/* TABELAS */
+table { width: 100%; border-collapse: collapse; margin: 18px 0 25px; font-size: 14px; }
+table th { background: #003146; color: #FFFFFF; padding: 12px 14px; text-align: left; font-weight: 600; }
+table td { padding: 10px 14px; border-bottom: 1px solid #e0e0e0; }
+table tr:nth-child(even) { background: #f7f9fa; }
+table tr:hover { background: #edf2f5; }
+table .total-row { font-weight: 700; background: #e8eef1 !important; }
+
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 20px 0; }
+.card { background: #f5f7f8; border-left: 4px solid #003146; padding: 20px; border-radius: 6px; }
+.card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 6px; }
+.card .value { font-size: 26px; font-weight: 700; color: #003146; }
+.card .sub { font-size: 12px; color: #888; margin-top: 4px; }
+
+/* CHART PLACEHOLDER */
+.chart-placeholder { background: #f0f2f4; border: 2px dashed #ccc; border-radius: 8px; padding: 40px; text-align: center; color: #999; font-size: 14px; margin: 20px 0; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.chart-placeholder .icon { font-size: 40px; margin-bottom: 10px; }
+
+/* FUNNEL */
+.funnel { margin: 20px 0; }
+.funnel-step { display: flex; align-items: center; margin-bottom: 12px; }
+.funnel-bar { height: 44px; background: #003146; border-radius: 4px; display: flex; align-items: center; padding: 0 18px; color: #FFF; font-weight: 600; font-size: 14px; transition: width 0.3s; }
+.funnel-label { min-width: 160px; font-size: 13px; font-weight: 600; margin-right: 12px; }
+
+/* HIGHLIGHT BOX */
+.highlight-box { background: #003146; color: #FFFFFF; padding: 25px 30px; border-radius: 8px; margin: 20px 0; }
+.highlight-box h3 { color: #FFFFFF; margin-bottom: 10px; }
+.highlight-box p, .highlight-box li { color: #FFFFFF; }
+
+/* BADGE */
+.badge { display: inline-block; background: #003146; color: #FFF; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-left: 8px; vertical-align: middle; }
+
+/* RESPONSIVE */
+.hamburger { display: none; position: fixed; top: 15px; left: 15px; z-index: 200; background: #003146; color: #FFF; border: none; padding: 10px 14px; border-radius: 6px; font-size: 20px; cursor: pointer; }
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .hamburger { display: block; }
+  .main { margin-left: 0; padding: 70px 20px 40px; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<aside class="sidebar">
+<div class="sidebar-header">
+  <h1>ECONOMIZA360</h1>
+  <p>PLAYBOOK OFICIAL 2027</p>
+</div>
+<nav>
+  <a href="#intro">1. Introdução</a>
+  <a href="#empresa">2. A Economiza360</a>
+  <a href="#visao">3. Visão Estratégica</a>
+  <div class="divider"></div>
+  <a href="#estudo">4. Estudo de Mercado (11 Estados)</a>
+  <a href="#s41" class="sub">4.1 Ambiente Econômico</a>
+  <a href="#s42" class="sub">4.2 CNPJs Varejo Alimentar</a>
+  <a href="#s43" class="sub">4.3 Empresas Elegíveis (35k+)</a>
+  <a href="#s44" class="sub">4.4 Dores e Intensidade</a>
+  <a href="#s45" class="sub">4.5 Prioridade do Empresário</a>
+  <a href="#s46" class="sub">4.6 Aderência aos 5 Pilares</a>
+  <a href="#s47" class="sub">4.7 Ranking de Entrada</a>
+  <a href="#s48" class="sub">4.8 Faturamento por Estado</a>
+  <a href="#s49" class="sub">4.9 Potencial Financeiro</a>
+  <div class="divider"></div>
+  <a href="#nichos">5. Estudo por Nichos</a>
+  <a href="#s51" class="sub">5.1 Varejo Alimentar</a>
+  <a href="#s52" class="sub">5.2 Farmácias</a>
+  <a href="#s53" class="sub">5.3 Materiais de Construção</a>
+  <a href="#s54" class="sub">5.4 TAM / SAM / SOM</a>
+  <div class="divider"></div>
+  <a href="#operacional">6. Modelo Operacional</a>
+  <a href="#s61" class="sub">6.1 Os 4 Pilares</a>
+  <a href="#s62" class="sub">6.2 Estrutura Fase 1</a>
+  <a href="#s63" class="sub">6.3 Fluxo de Entrega</a>
+  <div class="divider"></div>
+  <a href="#comercial">7. Modelo Comercial</a>
+  <a href="#s71" class="sub">7.1 Funil SDR</a>
+  <a href="#s72" class="sub">7.2 Funil Closer</a>
+  <a href="#s73" class="sub">7.3 Funil Farmer</a>
+  <a href="#s74" class="sub">7.4 Conversões Totais</a>
+  <a href="#s75" class="sub">7.5 CAC por Origem</a>
+  <div class="divider"></div>
+  <a href="#preco">8. Precificação</a>
+  <a href="#s81" class="sub">8.1 Otimização</a>
+  <a href="#s82" class="sub">8.2 LTV (RH/DP/Tech)</a>
+  <a href="#s83" class="sub">8.3 R&S</a>
+  <div class="divider"></div>
+  <a href="#financeiro">9. Financeiro</a>
+  <a href="#s91" class="sub">9.1 Margem Bruta</a>
+  <a href="#s92" class="sub">9.2 Impostos + Variáveis</a>
+  <a href="#s93" class="sub">9.3 Margem Líquida</a>
+  <div class="divider"></div>
+  <a href="#projecao">10. Projeção 2027</a>
+  <a href="#s101" class="sub">10.1 Entradas Full</a>
+  <a href="#s102" class="sub">10.2 LTV Cross</a>
+  <a href="#s103" class="sub">10.3 R&S</a>
+  <a href="#s104" class="sub">10.4 Energia</a>
+  <a href="#s105" class="sub">10.5 Faturamento Total</a>
+  <a href="#s106" class="sub">10.6 Caixa Total</a>
+  <a href="#s107" class="sub">10.7 Custos da Operação</a>
+  <a href="#s108" class="sub">10.8 DRE</a>
+  <div class="divider"></div>
+  <a href="#pessoas">11. Estrutura de Pessoas</a>
+  <a href="#crescimento">12. Estratégia de Crescimento</a>
+  <a href="#pitch">13. Pitch de Investimento</a>
+  <a href="#resumo">14. Resumo Executivo</a>
+  <a href="#anexos">15. Anexos e Gráficos</a>
+</nav>
+</aside>
+<main class="main">
+
+<!-- ========== SEÇÃO 1 - INTRODUÇÃO ========== -->
+<div class="section" id="intro">
+<h2>1. Introdução</h2>
+<p>A <strong>Economiza360</strong> é uma consultoria operacional especializada em eficiência, redução de custos e otimização de resultados para empresas do varejo e serviços. Este playbook apresenta de forma completa a estratégia, dados de mercado, modelo comercial, projeções financeiras e a visão de crescimento da empresa para 2027.</p>
+<p>O documento consolida o estudo aprofundado realizado em <strong>11 estados brasileiros</strong>, a análise de <strong>3 nichos estratégicos</strong>, o funil comercial validado e as projeções operacionais e financeiras detalhadas.</p>
+<div class="highlight-box">
+  <h3>Para quem é este Playbook?</h3>
+  <ul>
+    <li>Sócios e equipe de liderança da Economiza360</li>
+    <li>Investidores e potenciais parceiros estratégicos</li>
+    <li>Gestores comerciais e operacionais</li>
+  </ul>
+</div>
+</div>
+
+<!-- ========== SEÇÃO 2 - A ECONOMIZA360 ========== -->
+<div class="section" id="empresa">
+<h2>2. A Economiza360</h2>
+<p>A Economiza360 atua como uma consultoria 360° focada em empresas do varejo alimentar, farmácias e materiais de construção, oferecendo soluções integradas em <strong>4 pilares de entrega</strong>:</p>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Pilar 1</div>
+    <div class="value" style="font-size:18px;">Eficiência Operacional</div>
+    <div class="sub">Otimização de processos, compras, CMV, estoque e perdas</div>
+  </div>
+  <div class="card">
+    <div class="label">Pilar 2</div>
+    <div class="value" style="font-size:18px;">Recursos Humanos</div>
+    <div class="sub">Estruturação de cargos, clima, desempenho e retenção</div>
+  </div>
+  <div class="card">
+    <div class="label">Pilar 3</div>
+    <div class="value" style="font-size:18px;">Departamento Pessoal</div>
+    <div class="sub">Folha, encargos, compliance e benefícios otimizados</div>
+  </div>
+  <div class="card">
+    <div class="label">Pilar 4</div>
+    <div class="value" style="font-size:18px;">Tecnologia</div>
+    <div class="sub">Automação, dashboards, integrações e BI</div>
+  </div>
+</div>
+<h3>Missão</h3>
+<p>Transformar a gestão operacional de PMEs brasileiras, gerando economia real e mensurável desde o primeiro mês de atuação.</p>
+<h3>Visão</h3>
+<p>Ser a principal referência em consultoria de eficiência para o varejo e serviços no Brasil até 2030.</p>
+</div>
+
+<!-- ========== SEÇÃO 3 - VISÃO ESTRATÉGICA ========== -->
+<div class="section" id="visao">
+<h2>3. Visão Estratégica</h2>
+<p>A estratégia da Economiza360 se baseia em três eixos fundamentais:</p>
+<h3>3.1 Entrada por Dor Real</h3>
+<p>Empresas com faturamento acima de R$ 35 mil/mês possuem estrutura mínima para investir em consultoria, porém sofrem com ineficiências operacionais que comprometem entre 8% e 15% da sua receita bruta. A Economiza360 entra pela dor mais urgente — geralmente custos operacionais ou folha — e expande via cross-sell.</p>
+<h3>3.2 Expansão Geográfica Inteligente</h3>
+<p>O estudo dos 11 estados estabelece um ranking de prioridade baseado em volume de empresas elegíveis, intensidade da dor, prioridade de investimento do empresário e aderência ao modelo de entrega.</p>
+<h3>3.3 Modelo Escalável com Margem Alta</h3>
+<p>A combinação de entrega consultiva + tecnologia permite escalar sem aumentar proporcionalmente a equipe. O modelo de precificação baseado em <strong>% do resultado gerado</strong> alinha incentivos e facilita a venda.</p>
+<div class="chart-placeholder">
+  <div class="icon">📈</div>
+  Gráfico: Roadmap Estratégico 2025–2030
+</div>
+</div>
+
+<!-- ========== SEÇÃO 4 - ESTUDO DE MERCADO ========== -->
+<div class="section" id="estudo">
+<h2>4. Estudo de Mercado — 11 Estados</h2>
+<p>Estudo completo abrangendo: <strong>Bahia, Pernambuco, Ceará, Maranhão, Piauí, Pará, Amazonas, Rondônia, Acre, Roraima e São Paulo</strong>.</p>
+</div>
+
+<!-- 4.1 AMBIENTE ECONÔMICO -->
+<div class="section" id="s41">
+<h3>4.1 Ambiente Econômico e Produtividade</h3>
+<p>Avaliação de cada estado em 5 dimensões (escala 1–10): Produtividade, Ambiente de Negócios, Estrutura Empresarial, Custo Operacional e Mão de Obra.</p>
+<table>
+  <tr><th>Estado</th><th>Produtividade</th><th>Ambiente</th><th>Estrutura</th><th>Custo</th><th>Mão de Obra</th></tr>
+  <tr><td>Bahia</td><td>6</td><td>5</td><td>9</td><td>6</td><td>5</td></tr>
+  <tr><td>Ceará</td><td>8</td><td>9</td><td>7</td><td>8</td><td>8</td></tr>
+  <tr><td>Pernambuco</td><td>7</td><td>8</td><td>8</td><td>7</td><td>7</td></tr>
+  <tr><td>Maranhão</td><td>4</td><td>4</td><td>6</td><td>7</td><td>4</td></tr>
+  <tr><td>Piauí</td><td>5</td><td>6</td><td>5</td><td>7</td><td>6</td></tr>
+  <tr><td>Pará</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+  <tr><td>Amazonas</td><td>5</td><td>6</td><td>7</td><td>6</td><td>6</td></tr>
+  <tr><td>Rondônia</td><td>6</td><td>6</td><td>5</td><td>7</td><td>6</td></tr>
+  <tr><td>Acre</td><td>4</td><td>5</td><td>4</td><td>6</td><td>4</td></tr>
+  <tr><td>Roraima</td><td>4</td><td>4</td><td>3</td><td>5</td><td>3</td></tr>
+  <tr><td><strong>São Paulo</strong></td><td><strong>10</strong></td><td><strong>10</strong></td><td><strong>10</strong></td><td><strong>6</strong></td><td><strong>10</strong></td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">📊</div>
+  Gráfico: Radar Comparativo — Ambiente Econômico por Estado
+</div>
+</div>
+
+<!-- 4.2 CNPJs -->
+<div class="section" id="s42">
+<h3>4.2 CNPJs do Varejo Alimentar</h3>
+<table>
+  <tr><th>Estado</th><th>CNPJs Ativos</th></tr>
+  <tr><td>Bahia</td><td>52.000</td></tr>
+  <tr><td>Pernambuco</td><td>38.000</td></tr>
+  <tr><td>Ceará</td><td>33.000</td></tr>
+  <tr><td>Maranhão</td><td>24.000</td></tr>
+  <tr><td>Piauí</td><td>15.000</td></tr>
+  <tr><td>Pará</td><td>22.000</td></tr>
+  <tr><td>Amazonas</td><td>12.000</td></tr>
+  <tr><td>Rondônia</td><td>10.000</td></tr>
+  <tr><td>Acre</td><td>3.000</td></tr>
+  <tr><td>Roraima</td><td>4.000</td></tr>
+  <tr><td>São Paulo</td><td>112.000</td></tr>
+  <tr class="total-row"><td><strong>TOTAL</strong></td><td><strong>325.000</strong></td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">📊</div>
+  Gráfico: Distribuição de CNPJs por Estado — Varejo Alimentar
+</div>
+</div>
+
+<!-- 4.3 EMPRESAS ELEGÍVEIS -->
+<div class="section" id="s43">
+<h3>4.3 Empresas Elegíveis (Faturamento 35k+/mês)</h3>
+<p>Filtro aplicado: empresas com faturamento mensal igual ou superior a R$ 35.000, consideradas o público-alvo primário da Economiza360 (aproximadamente 45% do total de CNPJs).</p>
+<table>
+  <tr><th>Estado</th><th>CNPJs 35k+</th><th>% do Total</th></tr>
+  <tr><td>Bahia</td><td>23.400</td><td>45%</td></tr>
+  <tr><td>Pernambuco</td><td>17.100</td><td>45%</td></tr>
+  <tr><td>Ceará</td><td>14.850</td><td>45%</td></tr>
+  <tr><td>Maranhão</td><td>10.800</td><td>45%</td></tr>
+  <tr><td>Piauí</td><td>6.750</td><td>45%</td></tr>
+  <tr><td>Pará</td><td>9.900</td><td>45%</td></tr>
+  <tr><td>Amazonas</td><td>5.400</td><td>45%</td></tr>
+  <tr><td>Rondônia</td><td>4.500</td><td>45%</td></tr>
+  <tr><td>Acre</td><td>1.350</td><td>45%</td></tr>
+  <tr><td>Roraima</td><td>1.800</td><td>45%</td></tr>
+  <tr><td>São Paulo</td><td>50.400</td><td>45%</td></tr>
+  <tr class="total-row"><td><strong>TOTAL</strong></td><td><strong>146.250</strong></td><td><strong>45%</strong></td></tr>
+</table>
+</div>
+
+<!-- 4.4 DORES E INTENSIDADE -->
+<div class="section" id="s44">
+<h3>4.4 Dores e Intensidade</h3>
+<p>Índice de intensidade de dor operacional percebida pelo empresário (escala 1–10). Quanto maior, mais urgente a necessidade de consultoria.</p>
+<table>
+  <tr><th>Estado</th><th>Intensidade (1–10)</th></tr>
+  <tr><td>Maranhão</td><td>10</td></tr>
+  <tr><td>Bahia</td><td>9</td></tr>
+  <tr><td>Pernambuco</td><td>8</td></tr>
+  <tr><td>Piauí</td><td>8</td></tr>
+  <tr><td>Pará</td><td>8</td></tr>
+  <tr><td>Ceará</td><td>7</td></tr>
+  <tr><td>Amazonas</td><td>7</td></tr>
+  <tr><td>São Paulo</td><td>7</td></tr>
+  <tr><td>Rondônia</td><td>6</td></tr>
+  <tr><td>Acre</td><td>6</td></tr>
+  <tr><td>Roraima</td><td>5</td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">🔥</div>
+  Gráfico: Mapa de Calor — Intensidade da Dor por Estado
+</div>
+</div>
+
+<!-- 4.5 PRIORIDADE DO EMPRESÁRIO -->
+<div class="section" id="s45">
+<h3>4.5 Prioridade do Empresário</h3>
+<p>Índice que mede o quão disposto o empresário de cada estado está para investir em soluções de eficiência (escala 1–10).</p>
+<table>
+  <tr><th>Estado</th><th>Prioridade (1–10)</th></tr>
+  <tr><td>São Paulo</td><td>10</td></tr>
+  <tr><td>Ceará</td><td>9</td></tr>
+  <tr><td>Pernambuco</td><td>8</td></tr>
+  <tr><td>Pará</td><td>7</td></tr>
+  <tr><td>Piauí</td><td>6</td></tr>
+  <tr><td>Amazonas</td><td>6</td></tr>
+  <tr><td>Rondônia</td><td>6</td></tr>
+  <tr><td>Bahia</td><td>5</td></tr>
+  <tr><td>Maranhão</td><td>4</td></tr>
+  <tr><td>Acre</td><td>4</td></tr>
+  <tr><td>Roraima</td><td>3</td></tr>
+</table>
+</div>
+
+<!-- 4.6 ADERÊNCIA AOS 5 PILARES -->
+<div class="section" id="s46">
+<h3>4.6 Aderência aos 5 Pilares</h3>
+<p>Nível de compatibilidade das empresas locais com os pilares de entrega da Economiza360 (escala 1–10).</p>
+<table>
+  <tr><th>Estado</th><th>Aderência (1–10)</th></tr>
+  <tr><td>Bahia</td><td>10</td></tr>
+  <tr><td>Maranhão</td><td>10</td></tr>
+  <tr><td>Pernambuco</td><td>9</td></tr>
+  <tr><td>Ceará</td><td>9</td></tr>
+  <tr><td>Piauí</td><td>9</td></tr>
+  <tr><td>Pará</td><td>9</td></tr>
+  <tr><td>Amazonas</td><td>8</td></tr>
+  <tr><td>Rondônia</td><td>8</td></tr>
+  <tr><td>São Paulo</td><td>8</td></tr>
+  <tr><td>Acre</td><td>7</td></tr>
+  <tr><td>Roraima</td><td>6</td></tr>
+</table>
+</div>
+
+<!-- 4.7 RANKING DE ENTRADA -->
+<div class="section" id="s47">
+<h3>4.7 Ranking de Entrada (0–100)</h3>
+<p>Índice composto que consolida todos os fatores anteriores para definir a prioridade de entrada em cada estado.</p>
+<table>
+  <tr><th>#</th><th>Estado</th><th>Score</th></tr>
+  <tr><td>1º</td><td>Ceará</td><td><strong>92</strong></td></tr>
+  <tr><td>2º</td><td>Pernambuco</td><td><strong>88</strong></td></tr>
+  <tr><td>3º</td><td>São Paulo</td><td><strong>85</strong></td></tr>
+  <tr><td>4º</td><td>Pará</td><td><strong>82</strong></td></tr>
+  <tr><td>5º</td><td>Bahia</td><td><strong>78</strong></td></tr>
+  <tr><td>6º</td><td>Amazonas</td><td><strong>74</strong></td></tr>
+  <tr><td>7º</td><td>Piauí</td><td><strong>73</strong></td></tr>
+  <tr><td>8º</td><td>Rondônia</td><td><strong>70</strong></td></tr>
+  <tr><td>9º</td><td>Maranhão</td><td><strong>65</strong></td></tr>
+  <tr><td>10º</td><td>Acre</td><td><strong>60</strong></td></tr>
+  <tr><td>11º</td><td>Roraima</td><td><strong>50</strong></td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">🏆</div>
+  Gráfico: Barras Horizontais — Ranking de Entrada por Estado
+</div>
+</div>
+
+<!-- 4.8 FATURAMENTO POR ESTADO -->
+<div class="section" id="s48">
+<h3>4.8 Faturamento do Varejo Alimentar por Estado</h3>
+<table>
+  <tr><th>Estado</th><th>Faturamento Anual</th></tr>
+  <tr><td>São Paulo</td><td>R$ 240 bilhões</td></tr>
+  <tr><td>Bahia</td><td>R$ 62 bilhões</td></tr>
+  <tr><td>Pernambuco</td><td>R$ 42 bilhões</td></tr>
+  <tr><td>Ceará</td><td>R$ 36 bilhões</td></tr>
+  <tr><td>Pará</td><td>R$ 28 bilhões</td></tr>
+  <tr><td>Maranhão</td><td>R$ 22 bilhões</td></tr>
+  <tr><td>Amazonas</td><td>R$ 18 bilhões</td></tr>
+  <tr><td>Piauí</td><td>R$ 12 bilhões</td></tr>
+  <tr><td>Rondônia</td><td>R$ 9 bilhões</td></tr>
+  <tr><td>Roraima</td><td>R$ 3,5 bilhões</td></tr>
+  <tr><td>Acre</td><td>R$ 3 bilhões</td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">💰</div>
+  Gráfico: Faturamento por Estado — Varejo Alimentar
+</div>
+</div>
+
+<!-- 4.9 POTENCIAL FINANCEIRO -->
+<div class="section" id="s49">
+<h3>4.9 Potencial Financeiro (1% das Elegíveis × Ticket R$ 30k)</h3>
+<table>
+  <tr><th>Estado</th><th>Potencial Anual</th></tr>
+  <tr><td>São Paulo</td><td>R$ 15,12 mi</td></tr>
+  <tr><td>Bahia</td><td>R$ 7,00 mi</td></tr>
+  <tr><td>Pernambuco</td><td>R$ 5,13 mi</td></tr>
+  <tr><td>Ceará</td><td>R$ 4,44 mi</td></tr>
+  <tr><td>Maranhão</td><td>R$ 3,24 mi</td></tr>
+  <tr><td>Pará</td><td>R$ 2,97 mi</td></tr>
+  <tr><td>Piauí</td><td>R$ 2,00 mi</td></tr>
+  <tr><td>Amazonas</td><td>R$ 1,62 mi</td></tr>
+  <tr><td>Rondônia</td><td>R$ 1,35 mi</td></tr>
+  <tr><td>Roraima</td><td>R$ 540 mil</td></tr>
+  <tr><td>Acre</td><td>R$ 390 mil</td></tr>
+  <tr class="total-row"><td><strong>TOTAL</strong></td><td><strong>R$ 43,8 milhões</strong></td></tr>
+</table>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Total Elegíveis</div>
+    <div class="value">146.250</div>
+    <div class="sub">Empresas 35k+/mês</div>
+  </div>
+  <div class="card">
+    <div class="label">Meta 1%</div>
+    <div class="value">1.463</div>
+    <div class="sub">Clientes potenciais</div>
+  </div>
+  <div class="card">
+    <div class="label">Ticket Médio</div>
+    <div class="value">R$ 30k</div>
+    <div class="sub">Anual por cliente</div>
+  </div>
+  <div class="card">
+    <div class="label">Potencial Total</div>
+    <div class="value">R$ 43,8 mi</div>
+    <div class="sub">Receita anual (1% penetração)</div>
+  </div>
+</div>
+</div>
+<!-- ========== SEÇÃO 5 - NICHOS ========== -->
+<div class="section" id="nichos">
+<h2>5. Estudo por Nichos</h2>
+<p>A Economiza360 atua em 3 nichos estratégicos, cada um com características de dor, ticket e volume próprios.</p>
+</div>
+
+<!-- 5.1 VAREJO ALIMENTAR -->
+<div class="section" id="s51">
+<h3>5.1 Varejo Alimentar</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Elegíveis (35k+)</div>
+    <div class="value">146.250</div>
+  </div>
+  <div class="card">
+    <div class="label">Ticket Médio Anual</div>
+    <div class="value">R$ 30k</div>
+  </div>
+  <div class="card">
+    <div class="label">Potencial (1%)</div>
+    <div class="value">R$ 43,8 mi</div>
+  </div>
+</div>
+<h4>Principais Dores</h4>
+<ul>
+  <li>Desperdício e quebras de estoque (CMV elevado)</li>
+  <li>Folha de pagamento desorganizada e encargos excessivos</li>
+  <li>Falta de controle de processos operacionais</li>
+  <li>Ausência de indicadores de desempenho</li>
+  <li>Turnover alto de funcionários</li>
+</ul>
+</div>
+
+<!-- 5.2 FARMÁCIAS -->
+<div class="section" id="s52">
+<h3>5.2 Farmácias</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Elegíveis (35k+)</div>
+    <div class="value">33.000</div>
+  </div>
+  <div class="card">
+    <div class="label">Ticket Médio Anual</div>
+    <div class="value">R$ 36k</div>
+  </div>
+  <div class="card">
+    <div class="label">Potencial (1%)</div>
+    <div class="value">R$ 11,88 mi</div>
+  </div>
+</div>
+<h4>Principais Dores</h4>
+<ul>
+  <li>Gestão de estoque de medicamentos com validade</li>
+  <li>Compliance regulatório (ANVISA) oneroso</li>
+  <li>Margens apertadas em genéricos</li>
+  <li>Escala de funcionários e DP complexo</li>
+  <li>Falta de automação nos processos internos</li>
+</ul>
+<h4>Intensidade e Prioridade (Média Nacional)</h4>
+<table>
+  <tr><th>Indicador</th><th>Score</th></tr>
+  <tr><td>Intensidade da Dor</td><td>8</td></tr>
+  <tr><td>Prioridade do Empresário</td><td>7</td></tr>
+  <tr><td>Aderência aos Pilares</td><td>8</td></tr>
+  <tr><td>Ranking Geral</td><td>78</td></tr>
+</table>
+</div>
+
+<!-- 5.3 MATERIAIS DE CONSTRUÇÃO -->
+<div class="section" id="s53">
+<h3>5.3 Materiais de Construção</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Elegíveis (35k+)</div>
+    <div class="value">47.000</div>
+  </div>
+  <div class="card">
+    <div class="label">Ticket Médio Anual</div>
+    <div class="value">R$ 42k</div>
+  </div>
+  <div class="card">
+    <div class="label">Potencial (1%)</div>
+    <div class="value">R$ 19,74 mi</div>
+  </div>
+</div>
+<h4>Principais Dores</h4>
+<ul>
+  <li>Estoque imobilizado de alto valor (cimento, aço, cerâmicas)</li>
+  <li>Logística de entrega complexa e custosa</li>
+  <li>Informalidade na gestão de pessoal</li>
+  <li>Sazonalidade de vendas ligada à construção civil</li>
+  <li>Falta de sistemas integrados (ERP)</li>
+</ul>
+<h4>Intensidade e Prioridade (Média Nacional)</h4>
+<table>
+  <tr><th>Indicador</th><th>Score</th></tr>
+  <tr><td>Intensidade da Dor</td><td>8</td></tr>
+  <tr><td>Prioridade do Empresário</td><td>6</td></tr>
+  <tr><td>Aderência aos Pilares</td><td>9</td></tr>
+  <tr><td>Ranking Geral</td><td>76</td></tr>
+</table>
+</div>
+
+<!-- 5.4 TAM / SAM / SOM -->
+<div class="section" id="s54">
+<h3>5.4 Comparativo TAM / SAM / SOM</h3>
+<table>
+  <tr><th>Nicho</th><th>Elegíveis</th><th>Ticket Anual</th><th>TAM (100%)</th><th>SAM (10%)</th><th>SOM (1%)</th></tr>
+  <tr><td>Varejo Alimentar</td><td>146.250</td><td>R$ 30k</td><td>R$ 4,39 bi</td><td>R$ 438,8 mi</td><td>R$ 43,8 mi</td></tr>
+  <tr><td>Farmácias</td><td>33.000</td><td>R$ 36k</td><td>R$ 1,19 bi</td><td>R$ 118,8 mi</td><td>R$ 11,88 mi</td></tr>
+  <tr><td>Mat. Construção</td><td>47.000</td><td>R$ 42k</td><td>R$ 1,97 bi</td><td>R$ 197,4 mi</td><td>R$ 19,74 mi</td></tr>
+  <tr class="total-row"><td><strong>TOTAL</strong></td><td><strong>226.250</strong></td><td>—</td><td><strong>R$ 7,55 bi</strong></td><td><strong>R$ 755 mi</strong></td><td><strong>R$ 75,42 mi</strong></td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">🎯</div>
+  Gráfico: Comparativo TAM / SAM / SOM por Nicho
+</div>
+</div>
+
+<!-- ========== SEÇÃO 6 - MODELO OPERACIONAL ========== -->
+<div class="section" id="operacional">
+<h2>6. Modelo Operacional</h2>
+</div>
+
+<div class="section" id="s61">
+<h3>6.1 Os 4 Pilares de Entrega</h3>
+<table>
+  <tr><th>Pilar</th><th>Escopo</th><th>Entregáveis</th></tr>
+  <tr><td><strong>Eficiência Operacional</strong></td><td>Redução de custos, CMV, compras, perdas, processos</td><td>Diagnóstico, plano de ação, acompanhamento mensal</td></tr>
+  <tr><td><strong>RH</strong></td><td>Cargos, salários, clima, desempenho, retenção</td><td>Estruturação completa + acompanhamento</td></tr>
+  <tr><td><strong>DP</strong></td><td>Folha, encargos, compliance, benefícios</td><td>Auditoria + otimização contínua</td></tr>
+  <tr><td><strong>Tecnologia</strong></td><td>Automação, dashboards, BI, integrações</td><td>Implementação + suporte</td></tr>
+</table>
+</div>
+
+<div class="section" id="s62">
+<h3>6.2 Estrutura Fase 1</h3>
+<p>Equipe inicial enxuta para validar o modelo e atingir os primeiros 50 contratos:</p>
+<ul>
+  <li>1 Diretor de Operações</li>
+  <li>2 Consultores Seniores (Eficiência)</li>
+  <li>1 Analista de RH/DP</li>
+  <li>1 Especialista em Tecnologia</li>
+  <li>2 SDRs</li>
+  <li>1 Closer</li>
+  <li>1 Farmer / CS</li>
+</ul>
+</div>
+
+<div class="section" id="s63">
+<h3>6.3 Fluxo de Entrega</h3>
+<div style="background:#f5f7f8; padding:25px; border-radius:8px; margin:15px 0;">
+  <p><strong>Semana 1–2:</strong> Diagnóstico operacional completo</p>
+  <p>⬇️</p>
+  <p><strong>Semana 3:</strong> Apresentação do plano de ação + quick wins</p>
+  <p>⬇️</p>
+  <p><strong>Mês 1–3:</strong> Implementação das otimizações prioritárias</p>
+  <p>⬇️</p>
+  <p><strong>Mês 4+:</strong> Acompanhamento contínuo + cross-sell (RH/DP/Tech)</p>
+  <p>⬇️</p>
+  <p><strong>Mês 6:</strong> Revisão de resultados + renovação/upsell</p>
+</div>
+</div>
+
+<!-- ========== SEÇÃO 7 - MODELO COMERCIAL ========== -->
+<div class="section" id="comercial">
+<h2>7. Modelo Comercial</h2>
+</div>
+
+<!-- 7.1 FUNIL SDR -->
+<div class="section" id="s71">
+<h3>7.1 Funil SDR — 100 Leads → 32 Reuniões</h3>
+<div class="funnel">
+  <div class="funnel-step">
+    <span class="funnel-label">Leads Gerados</span>
+    <div class="funnel-bar" style="width:100%;">100 leads</div>
+  </div>
+  <div class="funnel-step">
+    <span class="funnel-label">Contatos Efetivos</span>
+    <div class="funnel-bar" style="width:70%;">70 contatos (70%)</div>
+  </div>
+  <div class="funnel-step">
+    <span class="funnel-label">Interesse Qualificado</span>
+    <div class="funnel-bar" style="width:50%;">50 interessados (50%)</div>
+  </div>
+  <div class="funnel-step">
+    <span class="funnel-label">Reuniões Agendadas</span>
+    <div class="funnel-bar" style="width:40%;">40 agendadas (40%)</div>
+  </div>
+  <div class="funnel-step">
+    <span class="funnel-label">Reuniões Realizadas</span>
+    <div class="funnel-bar" style="width:32%;">32 realizadas (32%)</div>
+  </div>
+</div>
+</div>
+
+<!-- 7.2 FUNIL CLOSER -->
+<div class="section" id="s72">
+<h3>7.2 Funil Closer — 32 Reuniões → 10 Contratos</h3>
+<div class="funnel">
+  <div class="funnel-step">
+    <span class="funnel-label">Reuniões Realizadas</span>
+    <div class="funnel-bar" style="width:100%;">32 reuniões</div>
+  </div>
+  <div class="funnel-step">
+    <span class="funnel-label">Propostas Enviadas</span>
+    <div class="funnel-bar" style="width:65%;">21 propostas (66%)</div>
+  </div>
+  <div class="funnel-step">
+    <span class="funnel-label">Contratos Fechados</span>
+    <div class="funnel-bar" style="width:31%;">10 contratos (31%)</div>
+  </div>
+</div>
+<p><strong>Composição:</strong> 8 contratos via tráfego + 2 contratos via indicação.</p>
+</div>
+
+<!-- 7.3 FUNIL FARMER -->
+<div class="section" id="s73">
+<h3>7.3 Funil Farmer — 10% Upsell</h3>
+<p>A cada 10 contratos ativos, o Farmer/CS converte 1 upsell (cross-sell para RH, DP ou Tech), gerando receita incremental sem novo CAC.</p>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Base Ativa</div>
+    <div class="value">10</div>
+    <div class="sub">Contratos</div>
+  </div>
+  <div class="card">
+    <div class="label">Taxa Upsell</div>
+    <div class="value">10%</div>
+    <div class="sub">Conversão Farmer</div>
+  </div>
+  <div class="card">
+    <div class="label">Upsells</div>
+    <div class="value">1</div>
+    <div class="sub">Por ciclo</div>
+  </div>
+</div>
+</div>
+
+<!-- 7.4 CONVERSÕES TOTAIS -->
+<div class="section" id="s74">
+<h3>7.4 Conversões Totais</h3>
+<div class="highlight-box">
+  <h3>Resumo do Funil Completo</h3>
+  <p>100 leads → 32 reuniões → 10 contratos + 1 upsell = <strong>11 contratos totais</strong></p>
+  <p>Taxa de conversão global: <strong>11%</strong></p>
+</div>
+</div>
+
+<!-- 7.5 CAC -->
+<div class="section" id="s75">
+<h3>7.5 CAC por Origem</h3>
+<table>
+  <tr><th>Origem</th><th>CAC</th><th>% do Mix</th></tr>
+  <tr><td>Tráfego Pago</td><td>R$ 1.200</td><td>80%</td></tr>
+  <tr><td>Indicação</td><td>R$ 600</td><td>20%</td></tr>
+  <tr class="total-row"><td><strong>CAC Médio Ponderado</strong></td><td><strong>R$ 1.020</strong></td><td><strong>100%</strong></td></tr>
+</table>
+</div>
+
+<!-- ========== SEÇÃO 8 - PRECIFICAÇÃO ========== -->
+<div class="section" id="preco">
+<h2>8. Precificação</h2>
+</div>
+
+<div class="section" id="s81">
+<h3>8.1 Otimização (% do Resultado)</h3>
+<p>O serviço principal de eficiência operacional é precificado com base em <strong>percentual do resultado gerado</strong> ao cliente. Isso alinha incentivos e reduz a barreira de entrada.</p>
+<table>
+  <tr><th>Faixa de Resultado</th><th>% Cobrado</th><th>Exemplo</th></tr>
+  <tr><td>Até R$ 10k/mês de economia</td><td>30%</td><td>R$ 3.000/mês</td></tr>
+  <tr><td>R$ 10k–25k/mês</td><td>25%</td><td>R$ 4.375/mês</td></tr>
+  <tr><td>Acima de R$ 25k/mês</td><td>20%</td><td>R$ 6.000/mês</td></tr>
+</table>
+<p><strong>Ticket médio mensal estimado:</strong> R$ 2.500/mês → R$ 30.000/ano (Varejo Alimentar)</p>
+</div>
+
+<div class="section" id="s82">
+<h3>8.2 LTV — Cross-sell RH / DP / Tech</h3>
+<p>Serviços recorrentes vendidos como cross-sell após o contrato principal de eficiência:</p>
+<table>
+  <tr><th>Serviço</th><th>Mensalidade</th><th>LTV Anual</th></tr>
+  <tr><td>RH (Estruturação)</td><td>R$ 1.200</td><td>R$ 14.400</td></tr>
+  <tr><td>DP (Otimização)</td><td>R$ 900</td><td>R$ 10.800</td></tr>
+  <tr><td>Tecnologia (BI + Automação)</td><td>R$ 1.500</td><td>R$ 18.000</td></tr>
+</table>
+</div>
+
+<div class="section" id="s83">
+<h3>8.3 R&S — Recrutamento e Seleção</h3>
+<p>Serviço pontual cobrado por vaga preenchida:</p>
+<table>
+  <tr><th>Tipo de Vaga</th><th>Valor por Vaga</th></tr>
+  <tr><td>Operacional</td><td>R$ 1.500</td></tr>
+  <tr><td>Supervisão / Gerência</td><td>R$ 3.000</td></tr>
+  <tr><td>Diretoria</td><td>R$ 6.000</td></tr>
+</table>
+</div>
+<!-- ========== SEÇÃO 9 - FINANCEIRO ========== -->
+<div class="section" id="financeiro">
+<h2>9. Financeiro</h2>
+</div>
+
+<div class="section" id="s91">
+<h3>9.1 Margem Bruta</h3>
+<p>A estrutura de custos enxuta e o modelo de entrega consultiva garantem margens brutas elevadas:</p>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Receita Bruta (Projeção 2027)</div>
+    <div class="value">R$ 10,14 mi</div>
+  </div>
+  <div class="card">
+    <div class="label">Custos Diretos</div>
+    <div class="value">R$ 760,8k</div>
+  </div>
+  <div class="card">
+    <div class="label">Margem Bruta</div>
+    <div class="value">92,5%</div>
+  </div>
+</div>
+</div>
+
+<div class="section" id="s92">
+<h3>9.2 Impostos + Variáveis</h3>
+<table>
+  <tr><th>Item</th><th>Valor</th><th>% da Receita</th></tr>
+  <tr><td>Impostos (Simples / Lucro Presumido)</td><td>R$ 200.000</td><td>~2%</td></tr>
+  <tr><td>Comissões Variáveis</td><td>R$ 80.000</td><td>~0,8%</td></tr>
+  <tr><td>Ferramentas e Softwares</td><td>R$ 31.680</td><td>~0,3%</td></tr>
+  <tr class="total-row"><td><strong>Total Variáveis</strong></td><td><strong>R$ 311.680</strong></td><td><strong>~3,1%</strong></td></tr>
+</table>
+</div>
+
+<div class="section" id="s93">
+<h3>9.3 Margem Líquida</h3>
+<div class="highlight-box">
+  <h3>Resultado Líquido Projetado 2027</h3>
+  <p style="font-size:32px; font-weight:700; margin:10px 0;">R$ 875.520</p>
+  <p>Margem Líquida: <strong>45%</strong> sobre o caixa total</p>
+</div>
+</div>
+
+<!-- ========== SEÇÃO 10 - PROJEÇÃO 2027 ========== -->
+<div class="section" id="projecao">
+<h2>10. Projeção Operacional 2027</h2>
+</div>
+
+<div class="section" id="s101">
+<h3>10.1 Entradas Full (Tráfego + Indicação)</h3>
+<table>
+  <tr><th>Origem</th><th>Contratos</th><th>Ticket Médio Anual</th><th>Receita</th></tr>
+  <tr><td>Tráfego Pago</td><td>309</td><td>R$ 25.000</td><td>R$ 7.725.000</td></tr>
+  <tr><td>Indicação</td><td>55</td><td>R$ 25.000</td><td>R$ 1.375.000</td></tr>
+  <tr class="total-row"><td><strong>Total Full</strong></td><td><strong>364</strong></td><td>—</td><td><strong>R$ 9.100.000</strong></td></tr>
+</table>
+</div>
+
+<div class="section" id="s102">
+<h3>10.2 LTV Cross-sell RH / DP / Tech</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Cross-sell Total</div>
+    <div class="value">R$ 555k</div>
+    <div class="sub">Receita incremental sem novo CAC</div>
+  </div>
+</div>
+<p>Receita gerada pelo Farmer/CS a partir da base de clientes ativos. Inclui RH, DP e Tecnologia como serviços adicionais.</p>
+</div>
+
+<div class="section" id="s103">
+<h3>10.3 R&S — Recrutamento e Seleção</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Receita R&S</div>
+    <div class="value">R$ 210k</div>
+    <div class="sub">Serviço pontual por vaga</div>
+  </div>
+</div>
+</div>
+
+<div class="section" id="s104">
+<h3>10.4 Energia (Consultoria Energética)</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Receita Energia</div>
+    <div class="value">R$ 273k</div>
+    <div class="sub">Otimização de contratos energéticos</div>
+  </div>
+</div>
+</div>
+
+<div class="section" id="s105">
+<h3>10.5 Faturamento Total 2027</h3>
+<table>
+  <tr><th>Linha de Receita</th><th>Valor</th></tr>
+  <tr><td>Full Tráfego</td><td>R$ 7.725.000</td></tr>
+  <tr><td>Full Indicação</td><td>R$ 1.375.000</td></tr>
+  <tr><td>LTV Cross (RH/DP/Tech)</td><td>R$ 555.000</td></tr>
+  <tr><td>R&S</td><td>R$ 210.000</td></tr>
+  <tr><td>Energia</td><td>R$ 273.000</td></tr>
+  <tr class="total-row"><td><strong>FATURAMENTO TOTAL</strong></td><td><strong>R$ 10.138.000</strong></td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">📊</div>
+  Gráfico: Composição do Faturamento 2027 por Linha de Receita
+</div>
+</div>
+
+<div class="section" id="s106">
+<h3>10.6 Caixa Total</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Caixa Total 2027</div>
+    <div class="value">R$ 1.948.000</div>
+    <div class="sub">Após custos e impostos</div>
+  </div>
+</div>
+<p>Caixa acumulado após dedução de todos os custos fixos, variáveis, impostos e investimentos operacionais previstos no período.</p>
+</div>
+
+<div class="section" id="s107">
+<h3>10.7 Custos da Operação</h3>
+<table>
+  <tr><th>Categoria</th><th>Valor Anual</th></tr>
+  <tr><td>Folha de Pagamento (equipe)</td><td>R$ 420.000</td></tr>
+  <tr><td>Tráfego Pago / Marketing</td><td>R$ 145.000</td></tr>
+  <tr><td>Ferramentas e Softwares</td><td>R$ 48.000</td></tr>
+  <tr><td>Infraestrutura (co-working, telefonia)</td><td>R$ 36.000</td></tr>
+  <tr><td>Deslocamento / Viagens</td><td>R$ 60.000</td></tr>
+  <tr><td>Treinamento e Desenvolvimento</td><td>R$ 24.000</td></tr>
+  <tr><td>Outros (contabilidade, jurídico, etc.)</td><td>R$ 27.800</td></tr>
+  <tr class="total-row"><td><strong>TOTAL CUSTOS</strong></td><td><strong>R$ 760.800</strong></td></tr>
+</table>
+</div>
+
+<div class="section" id="s108">
+<h3>10.8 DRE — Demonstração de Resultado 2027</h3>
+<table>
+  <tr><th>Linha</th><th>Valor</th><th>%</th></tr>
+  <tr><td>Faturamento Bruto</td><td>R$ 10.138.000</td><td>100%</td></tr>
+  <tr><td>(-) Custos Diretos da Operação</td><td>R$ 760.800</td><td>7,5%</td></tr>
+  <tr><td><strong>= Margem Bruta</strong></td><td><strong>R$ 9.377.200</strong></td><td><strong>92,5%</strong></td></tr>
+  <tr><td>(-) Impostos</td><td>R$ 200.000</td><td>2,0%</td></tr>
+  <tr><td>(-) Comissões Variáveis</td><td>R$ 80.000</td><td>0,8%</td></tr>
+  <tr><td>(-) Ferramentas Variáveis</td><td>R$ 31.680</td><td>0,3%</td></tr>
+  <tr><td><strong>= Caixa Total</strong></td><td><strong>R$ 1.948.000</strong></td><td>—</td></tr>
+  <tr style="background:#003146; color:#FFF;"><td><strong>= Lucro Líquido</strong></td><td><strong>R$ 875.520</strong></td><td><strong>45%</strong></td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">📊</div>
+  Gráfico: DRE Visual — Cascata de Receita até Lucro Líquido
+</div>
+</div>
+
+<!-- ========== SEÇÃO 11 - ESTRUTURA DE PESSOAS ========== -->
+<div class="section" id="pessoas">
+<h2>11. Estrutura de Pessoas 2027</h2>
+<p>Organograma projetado para suportar a operação com 364 contratos ativos:</p>
+<table>
+  <tr><th>Área</th><th>Cargo</th><th>Qtd</th></tr>
+  <tr><td>Liderança</td><td>CEO / Diretor Geral</td><td>1</td></tr>
+  <tr><td>Liderança</td><td>Diretor de Operações</td><td>1</td></tr>
+  <tr><td>Liderança</td><td>Diretor Comercial</td><td>1</td></tr>
+  <tr><td>Comercial</td><td>SDR</td><td>4</td></tr>
+  <tr><td>Comercial</td><td>Closer</td><td>3</td></tr>
+  <tr><td>Comercial</td><td>Farmer / CS</td><td>2</td></tr>
+  <tr><td>Operações</td><td>Consultor Sênior (Eficiência)</td><td>6</td></tr>
+  <tr><td>Operações</td><td>Consultor Pleno</td><td>4</td></tr>
+  <tr><td>Operações</td><td>Analista RH/DP</td><td>3</td></tr>
+  <tr><td>Tecnologia</td><td>Especialista Tech / BI</td><td>2</td></tr>
+  <tr><td>Administrativo</td><td>Financeiro / Adm</td><td>1</td></tr>
+  <tr><td>Marketing</td><td>Gestor de Tráfego + Conteúdo</td><td>2</td></tr>
+  <tr class="total-row"><td colspan="2"><strong>TOTAL DE COLABORADORES</strong></td><td><strong>30</strong></td></tr>
+</table>
+<div class="chart-placeholder">
+  <div class="icon">👥</div>
+  Gráfico: Organograma — Estrutura de Pessoas 2027
+</div>
+</div>
+<!-- ========== SEÇÃO 12 - ESTRATÉGIA DE CRESCIMENTO ========== -->
+<div class="section" id="crescimento">
+<h2>12. Estratégia de Crescimento</h2>
+
+<h3>Fase 1 — Validação (2025–2026)</h3>
+<ul>
+  <li>Entrada pelo Ceará (score 92) e Pernambuco (score 88)</li>
+  <li>Primeiros 50 contratos no varejo alimentar</li>
+  <li>Validação do funil SDR → Closer → Farmer</li>
+  <li>Construção de cases e depoimentos</li>
+</ul>
+
+<h3>Fase 2 — Expansão Regional (2026–2027)</h3>
+<ul>
+  <li>Entrada em São Paulo (score 85), Pará (82) e Bahia (78)</li>
+  <li>Expansão para farmácias e materiais de construção</li>
+  <li>Meta: 364 contratos ativos</li>
+  <li>Faturamento: R$ 10,14 milhões</li>
+</ul>
+
+<h3>Fase 3 — Escala Nacional (2028–2030)</h3>
+<ul>
+  <li>Cobertura dos 11 estados do estudo</li>
+  <li>Abertura dos 3 nichos simultaneamente</li>
+  <li>Meta: 1.000+ contratos ativos</li>
+  <li>Potencial de faturamento: R$ 30+ milhões</li>
+  <li>Preparação para rodada de investimento Série A</li>
+</ul>
+
+<div class="chart-placeholder">
+  <div class="icon">🚀</div>
+  Gráfico: Timeline de Crescimento — Fases 1, 2 e 3
+</div>
+
+<h3>Alavancas de Crescimento</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">Alavanca 1</div>
+    <div class="value" style="font-size:16px;">Multi-Nicho</div>
+    <div class="sub">3 nichos = 226.250 empresas elegíveis</div>
+  </div>
+  <div class="card">
+    <div class="label">Alavanca 2</div>
+    <div class="value" style="font-size:16px;">Cross-sell</div>
+    <div class="sub">LTV aumenta 40% com RH/DP/Tech</div>
+  </div>
+  <div class="card">
+    <div class="label">Alavanca 3</div>
+    <div class="value" style="font-size:16px;">Indicação</div>
+    <div class="sub">CAC 50% menor que tráfego</div>
+  </div>
+  <div class="card">
+    <div class="label">Alavanca 4</div>
+    <div class="value" style="font-size:16px;">Tecnologia</div>
+    <div class="sub">Automação escala sem headcount proporcional</div>
+  </div>
+</div>
+</div>
+
+<!-- ========== SEÇÃO 13 - PITCH DE INVESTIMENTO ========== -->
+<div class="section" id="pitch">
+<h2>13. Pitch de Investimento</h2>
+
+<div class="highlight-box">
+  <h3>A Oportunidade</h3>
+  <p>O mercado de PMEs do varejo e serviços no Brasil é gigantesco, fragmentado e carente de soluções de eficiência operacional acessíveis. A Economiza360 resolve esse problema com um modelo consultivo + tecnológico, escalável e de alta margem.</p>
+</div>
+
+<h3>Números-Chave</h3>
+<div class="card-grid">
+  <div class="card">
+    <div class="label">TAM Total</div>
+    <div class="value">R$ 7,55 bi</div>
+    <div class="sub">3 nichos × 11 estados</div>
+  </div>
+  <div class="card">
+    <div class="label">SAM (10%)</div>
+    <div class="value">R$ 755 mi</div>
+    <div class="sub">Mercado endereçável</div>
+  </div>
+  <div class="card">
+    <div class="label">SOM (1%)</div>
+    <div class="value">R$ 75,4 mi</div>
+    <div class="sub">Meta alcançável</div>
+  </div>
+  <div class="card">
+    <div class="label">Margem Líquida</div>
+    <div class="value">45%</div>
+    <div class="sub">Projeção 2027</div>
+  </div>
+</div>
+
+<h3>Por que investir na Economiza360?</h3>
+<ul>
+  <li><strong>Modelo validado:</strong> precificação por resultado gera alinhamento total com o cliente</li>
+  <li><strong>Alta recorrência:</strong> contratos mensais com cross-sell natural</li>
+  <li><strong>Mercado inexplorado:</strong> PMEs do Norte e Nordeste com altíssima dor e baixa oferta</li>
+  <li><strong>Escalável:</strong> tecnologia + processos permitem crescer sem custo proporcional</li>
+  <li><strong>Time experiente:</strong> liderança com vivência operacional no varejo</li>
+  <li><strong>CAC baixo:</strong> média de R$ 1.020 com payback no primeiro mês</li>
+</ul>
+
+<h3>Uso dos Recursos</h3>
+<table>
+  <tr><th>Destino</th><th>%</th><th>Objetivo</th></tr>
+  <tr><td>Equipe Comercial</td><td>35%</td><td>SDRs + Closers para acelerar entrada</td></tr>
+  <tr><td>Tráfego e Marketing</td><td>25%</td><td>Geração de leads nos estados prioritários</td></tr>
+  <tr><td>Tecnologia e BI</td><td>20%</td><td>Plataforma de dashboards e automação</td></tr>
+  <tr><td>Operações</td><td>15%</td><td>Consultores para atender a demanda</td></tr>
+  <tr><td>Capital de Giro</td><td>5%</td><td>Reserva operacional</td></tr>
+</table>
+</div>
+
+<!-- ========== SEÇÃO 14 - RESUMO EXECUTIVO ========== -->
+<div class="section" id="resumo">
+<h2>14. Resumo Executivo</h2>
+
+<div class="highlight-box" style="margin-bottom:25px;">
+  <h3>Economiza360 — Resumo em 1 Minuto</h3>
+  <p>Consultoria de eficiência operacional para PMEs do varejo e serviços, atuando em 11 estados e 3 nichos, com modelo de precificação por resultado e alta escalabilidade.</p>
+</div>
+
+<table>
+  <tr><th>Indicador</th><th>Valor</th></tr>
+  <tr><td>Estados Mapeados</td><td>11</td></tr>
+  <tr><td>Nichos Ativos</td><td>3 (Varejo Alimentar, Farmácias, Mat. Construção)</td></tr>
+  <tr><td>Empresas Elegíveis (total)</td><td>226.250</td></tr>
+  <tr><td>TAM Total</td><td>R$ 7,55 bilhões</td></tr>
+  <tr><td>SOM (1%)</td><td>R$ 75,42 milhões</td></tr>
+  <tr><td>Funil: Leads → Contratos</td><td>100 → 11 (11%)</td></tr>
+  <tr><td>CAC Médio</td><td>R$ 1.020</td></tr>
+  <tr><td>Projeção Contratos 2027</td><td>364</td></tr>
+  <tr><td>Faturamento 2027</td><td>R$ 10.138.000</td></tr>
+  <tr><td>Caixa Total 2027</td><td>R$ 1.948.000</td></tr>
+  <tr><td>Custos Operacionais</td><td>R$ 760.800</td></tr>
+  <tr><td>Lucro Líquido</td><td>R$ 875.520</td></tr>
+  <tr><td>Margem Líquida</td><td>45%</td></tr>
+  <tr><td>Equipe 2027</td><td>30 colaboradores</td></tr>
+</table>
+</div>
+
+<!-- ========== SEÇÃO 15 - ANEXOS ========== -->
+<div class="section" id="anexos">
+<h2>15. Anexos e Gráficos</h2>
+
+<h3>Anexo A — Radar de Ambiente Econômico</h3>
+<div class="chart-placeholder">
+  <div class="icon">📊</div>
+  Gráfico Radar: Comparativo das 5 dimensões por estado
+</div>
+
+<h3>Anexo B — Mapa de Calor das Dores</h3>
+<div class="chart-placeholder">
+  <div class="icon">🔥</div>
+  Mapa de calor: intensidade da dor × prioridade do empresário
+</div>
+
+<h3>Anexo C — Funil Completo Visual</h3>
+<div class="chart-placeholder">
+  <div class="icon">🔄</div>
+  Funil visual: SDR → Closer → Farmer com taxas de conversão
+</div>
+
+<h3>Anexo D — TAM / SAM / SOM por Nicho</h3>
+<div class="chart-placeholder">
+  <div class="icon">🎯</div>
+  Gráfico de barras empilhadas: TAM, SAM e SOM dos 3 nichos
+</div>
+
+<h3>Anexo E — DRE Cascata 2027</h3>
+<div class="chart-placeholder">
+  <div class="icon">💰</div>
+  Gráfico cascata: Receita → Custos → Impostos → Lucro Líquido
+</div>
+
+<h3>Anexo F — Timeline de Expansão</h3>
+<div class="chart-placeholder">
+  <div class="icon">🚀</div>
+  Timeline: Fases 1, 2 e 3 com marcos principais
+</div>
+
+<h3>Anexo G — Ranking de Entrada Detalhado</h3>
+<div class="chart-placeholder">
+  <div class="icon">🏆</div>
+  Barras horizontais com score de cada estado e composição dos fatores
+</div>
+
+<div style="text-align:center; padding:50px 0 30px; border-top:2px solid #003146; margin-top:50px;">
+  <h2 style="color:#003146; border:none; margin-bottom:10px;">ECONOMIZA360</h2>
+  <p style="font-size:14px; color:#666;">Playbook Oficial — Versão 1.0 — Junho 2026</p>
+  <p style="font-size:12px; color:#999; margin-top:8px;">Documento confidencial. Uso interno e para investidores.</p>
+</div>
+</div>
+
+</main>
+
+<script>
+// Smooth scroll para links da sidebar
+document.querySelectorAll('.sidebar nav a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // Fechar sidebar no mobile
+    document.querySelector('.sidebar').classList.remove('open');
+    // Ativar link
+    document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Highlight ativo no scroll
+window.addEventListener('scroll', function() {
+  const sections = document.querySelectorAll('.section');
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (pageYOffset >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+  document.querySelectorAll('.sidebar nav a').forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) {
+      a.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
